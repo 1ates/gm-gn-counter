@@ -1,30 +1,19 @@
 "use client";
 
-import {
-  Contract,
-  Networks,
-  SorobanRpc,
-  TransactionBuilder,
-  xdr,
-} from "@stellar/stellar-sdk";
+import { Contract, Networks, SorobanRpc, TransactionBuilder, xdr } from "@stellar/stellar-sdk";
 import { signTransaction } from "@stellar/freighter-api";
 
 const SOROBAN_RPC_URL =
-  process.env.NEXT_PUBLIC_SOROBAN_RPC_URL ??
-  "https://soroban-testnet.stellar.org";
+  process.env.NEXT_PUBLIC_SOROBAN_RPC_URL ?? "https://soroban-testnet.stellar.org";
 
 const CONTRACT_ID = process.env.NEXT_PUBLIC_CONTRACT_ID as string | undefined;
 
 // Ağ bilgisini .env.local içinden okuyoruz, varsayılan olarak Testnet kullanıyoruz
-const NETWORK_PASSPHRASE =
-  process.env.NEXT_PUBLIC_NETWORK_PASSPHRASE ??
-  Networks.TESTNET;
+const NETWORK_PASSPHRASE = process.env.NEXT_PUBLIC_NETWORK_PASSPHRASE ?? Networks.TESTNET;
 
 if (!CONTRACT_ID) {
   // Atölye sırasında hatayı görmek için bilerek konsola yazıyoruz
-  console.warn(
-    "NEXT_PUBLIC_CONTRACT_ID tanımlanmadı, sözleşme çağrıları çalışmayacaktır.",
-  );
+  console.warn("NEXT_PUBLIC_CONTRACT_ID tanımlanmadı, sözleşme çağrıları çalışmayacaktır.");
 }
 
 const server = new SorobanRpc.Server(SOROBAN_RPC_URL, {
@@ -52,10 +41,7 @@ async function signAndSend(
     throw new Error(signedXdr.error.message);
   }
 
-  const signed = TransactionBuilder.fromXDR(
-    signedXdr.signedTxXdr,
-    NETWORK_PASSPHRASE,
-  );
+  const signed = TransactionBuilder.fromXDR(signedXdr.signedTxXdr, NETWORK_PASSPHRASE);
 
   const sendResult = await server.sendTransaction(signed);
 
@@ -128,7 +114,16 @@ export async function gm(userPublicKey: string): Promise<void> {
     fee: "1000",
     networkPassphrase: NETWORK_PASSPHRASE,
   })
-    .addOperation(contract.call("gm", xdr.ScVal.scvAddress(xdr.ScAddress.scAddressTypeAccount(xdr.PublicKey.publicKeyTypeEd25519(Buffer.from(userPublicKey))))))
+    .addOperation(
+      contract.call(
+        "gm",
+        xdr.ScVal.scvAddress(
+          xdr.ScAddress.scAddressTypeAccount(
+            xdr.PublicKey.publicKeyTypeEd25519(Buffer.from(userPublicKey)),
+          ),
+        ),
+      ),
+    )
     .setTimeout(30);
 
   // Türkçe not: Buradaki adres dönüşümü üretim için sadeleştirilebilir;
@@ -155,37 +150,21 @@ export async function gn(userPublicKey: string): Promise<void> {
 
 export async function getTotalGm(sourcePublicKey: string): Promise<number> {
   // Türkçe not: Okuma çağrıları için basit bir simulate akışı kullanıyoruz.
-  return simulateAndRead(
-    sourcePublicKey,
-    "get_total_gm",
-    [],
-    (val) => val.i64().toNumber(),
-  );
+  return simulateAndRead(sourcePublicKey, "get_total_gm", [], (val) => val.i64().toNumber());
 }
 
 export async function getTotalGn(sourcePublicKey: string): Promise<number> {
-  return simulateAndRead(
-    sourcePublicKey,
-    "get_total_gn",
-    [],
-    (val) => val.i64().toNumber(),
-  );
+  return simulateAndRead(sourcePublicKey, "get_total_gn", [], (val) => val.i64().toNumber());
 }
 
 export async function getUserStats(
   sourcePublicKey: string,
   userPublicKey: string,
 ): Promise<{ gm: number; gn: number }> {
-  const [gmCount, gnCount] = await simulateAndRead(
-    sourcePublicKey,
-    "get_user_stats",
-    [],
-    (val) => {
-      const tuple = val.vec()!;
-      return [tuple[0].i64().toNumber(), tuple[1].i64().toNumber()];
-    },
-  );
+  const [gmCount, gnCount] = await simulateAndRead(sourcePublicKey, "get_user_stats", [], (val) => {
+    const tuple = val.vec()!;
+    return [tuple[0].i64().toNumber(), tuple[1].i64().toNumber()];
+  });
 
   return { gm: gmCount, gn: gnCount };
 }
-

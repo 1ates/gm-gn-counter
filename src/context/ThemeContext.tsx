@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
 type ThemeMode = "dark" | "light";
 
@@ -27,9 +20,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY) as
-      | ThemeMode
-      | null;
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode | null;
 
     if (stored === "dark" || stored === "light") {
       setMode(stored);
@@ -37,9 +28,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
 
-    const prefersDark = window.matchMedia?.(
-      "(prefers-color-scheme: dark)",
-    ).matches;
+    const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
     const initial: ThemeMode = prefersDark ? "dark" : "light";
     setMode(initial);
     document.body.dataset.theme = initial;
@@ -59,9 +48,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   const value: ThemeContextValue = { mode, toggleTheme };
 
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
 export const useTheme = (): ThemeContextValue => {
@@ -72,4 +59,3 @@ export const useTheme = (): ThemeContextValue => {
   }
   return ctx;
 };
-

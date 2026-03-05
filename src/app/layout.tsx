@@ -20,13 +20,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang='en'>
       <body className={`${geistMono.variable} antialiased`}>
         <WalletProvider>
           <ThemeProvider>
             {/* Sayfa genel kapsayıcı - tema moduna göre arka plan rengi değişir */}
-            <div className="min-h-screen flex justify-center px-4 py-8">
-              <div className="app-shell w-full max-w-6xl border border-indigo-500/70">
+            <div className='min-h-screen flex justify-center px-4 py-8'>
+              <div className='app-shell w-full max-w-6xl border border-indigo-500/70'>
                 {children}
               </div>
             </div>

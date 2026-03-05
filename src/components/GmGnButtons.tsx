@@ -34,10 +34,10 @@ const GmGnButtons = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
       {/* GM kartı - sarı aksan ve güneş ikonlu */}
       <button
-        type="button"
+        type='button'
         disabled={disabled}
         onClick={handleGmClick}
         className={`relative brutal-card flex flex-col items-stretch justify-between px-4 py-5 text-left ${
@@ -45,31 +45,29 @@ const GmGnButtons = () => {
         } ${justActivated && !disabled ? "brutal-activate-once" : ""}`}
       >
         {/* Sarı aksan noktası - kart köşesinde küçük bir vurgu */}
-        <span className="accent-dot accent-dot--yellow -top-1 -left-1" />
+        <span className='accent-dot accent-dot--yellow -top-1 -left-1' />
 
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <div className="icon-square w-16 h-16">
+        <div className='flex items-center justify-between gap-4 mb-4'>
+          <div className='icon-square w-16 h-16'>
             {/* Basit line-art güneş simgesi - tipografik sembol ile */}
-            <span className="text-3xl font-bold text-amber-300">☼</span>
+            <span className='text-3xl font-bold text-amber-300'>☼</span>
           </div>
-          <div className="flex flex-col items-end">
-            <span className="text-xs font-semibold tracking-[0.3em] text-indigo-200">
+          <div className='flex flex-col items-end'>
+            <span className='text-xs font-semibold tracking-[0.3em] text-indigo-200'>
               MORNING SIGNAL
             </span>
-            <span className="text-4xl font-extrabold tracking-[0.35em] text-indigo-50">
-              GM
-            </span>
+            <span className='text-4xl font-extrabold tracking-[0.35em] text-indigo-50'>GM</span>
           </div>
         </div>
 
-        <div className="border-t-[3px] border-black pt-2 text-xs font-semibold tracking-[0.2em]">
+        <div className='border-t-[3px] border-black pt-2 text-xs font-semibold tracking-[0.2em]'>
           PRESS TO BROADCAST YOUR MORNING
         </div>
       </button>
 
       {/* GN kartı - mavi aksan ve ay ikonlu */}
       <button
-        type="button"
+        type='button'
         disabled={disabled}
         onClick={handleGnClick}
         className={`relative brutal-card flex flex-col items-stretch justify-between px-4 py-5 text-left ${
@@ -77,24 +75,22 @@ const GmGnButtons = () => {
         } ${justActivated && !disabled ? "brutal-activate-once" : ""}`}
       >
         {/* Mavi aksan noktası - kart köşesinde küçük bir vurgu */}
-        <span className="accent-dot accent-dot--blue -top-1 -right-1" />
+        <span className='accent-dot accent-dot--blue -top-1 -right-1' />
 
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <div className="icon-square w-16 h-16">
+        <div className='flex items-center justify-between gap-4 mb-4'>
+          <div className='icon-square w-16 h-16'>
             {/* Basit line-art ay simgesi - tipografik sembol ile */}
-            <span className="text-3xl font-bold text-sky-300">☾</span>
+            <span className='text-3xl font-bold text-sky-300'>☾</span>
           </div>
-          <div className="flex flex-col items-end">
-            <span className="text-xs font-semibold tracking-[0.3em] text-indigo-200">
+          <div className='flex flex-col items-end'>
+            <span className='text-xs font-semibold tracking-[0.3em] text-indigo-200'>
               NIGHT SIGNAL
             </span>
-            <span className="text-4xl font-extrabold tracking-[0.35em] text-indigo-50">
-              GN
-            </span>
+            <span className='text-4xl font-extrabold tracking-[0.35em] text-indigo-50'>GN</span>
           </div>
         </div>
 
-        <div className="border-t-[3px] border-black pt-2 text-xs font-semibold tracking-[0.2em]">
+        <div className='border-t-[3px] border-black pt-2 text-xs font-semibold tracking-[0.2em]'>
           PRESS TO SIGN OFF FOR THE NIGHT
         </div>
       </button>
@@ -103,4 +99,3 @@ const GmGnButtons = () => {
 };
 
 export default GmGnButtons;
-

@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import {
   getNetwork,
   isConnected as freighterIsConnected,
@@ -30,8 +23,7 @@ const WalletContext = createContext<WalletContextValue | undefined>(undefined);
 
 export const WalletProvider = ({ children }: { children: ReactNode }) => {
   const [publicKey, setPublicKey] = useState<string | null>(null);
-  const [isFreighterInstalled, setIsFreighterInstalled] =
-    useState<boolean>(false);
+  const [isFreighterInstalled, setIsFreighterInstalled] = useState<boolean>(false);
   const [network, setNetwork] = useState<SupportedNetwork>("UNKNOWN");
 
   // Uygulama ilk yüklendiğinde Freighter eklentisinin varlığını kontrol eder
@@ -42,9 +34,7 @@ export const WalletProvider = ({ children }: { children: ReactNode }) => {
       try {
         const result = await freighterIsConnected();
         // isConnected alanı true ise, tarayıcıda Freighter eklentisi var demektir
-        setIsFreighterInstalled(
-          Boolean("isConnected" in result && result.isConnected),
-        );
+        setIsFreighterInstalled(Boolean("isConnected" in result && result.isConnected));
       } catch (error) {
         console.error("Freighter detection failed", error);
         setIsFreighterInstalled(false);
@@ -107,9 +97,7 @@ export const WalletProvider = ({ children }: { children: ReactNode }) => {
     disconnect,
   };
 
-  return (
-    <WalletContext.Provider value={value}>{children}</WalletContext.Provider>
-  );
+  return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
 };
 
 export const useWallet = (): WalletContextValue => {
@@ -121,4 +109,3 @@ export const useWallet = (): WalletContextValue => {
 
   return ctx;
 };
-
