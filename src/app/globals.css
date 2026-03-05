@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
+/* Global tema değişkenleri ve light/dark mod */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dark mod varsayılan */
+  --background-dark: #020018;
+  --foreground-dark: #e5e7ff;
+  --surface-dark: #020617;
+
+  --background-light: #f4f4fb;
+  --foreground-light: #020014;
+  --surface-light: #ffffff;
+
+  --accent-primary: #6366f1; /* indigo */
+  --accent-secondary: #a855f7; /* purple */
+  --accent-soft: #22d3ee; /* cyan dokunuşu */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-background: var(--background-dark);
+  --color-foreground: var(--foreground-dark);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: var(--background-dark);
+  color: var(--foreground-dark);
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+body[data-theme="light"] {
+  background: var(--background-light);
+  color: var(--foreground-light);
+}
+
+/* Uygulama kabuğu - içerik alanı için yüzey rengi */
+.app-shell {
+  background: var(--surface-dark);
+  border-radius: 1.6rem;
+  box-shadow:
+    0 0 0 1px rgba(129, 140, 248, 0.35),
+    0 24px 60px rgba(15, 23, 42, 0.85);
+}
+
+body[data-theme="light"] .app-shell {
+  background: var(--surface-light);
+  box-shadow:
+    0 0 0 1px rgba(199, 210, 254, 0.7),
+    0 28px 70px rgba(148, 163, 253, 0.75);
+}
+
+/* Light modda kart içi metinlerin daha belirgin olması için renkleri koyulaştır */
+body[data-theme="light"] .brutal-card {
+  color: var(--foreground-light);
+}
+
+body[data-theme="light"] .text-indigo-100,
+body[data-theme="light"] .text-indigo-200,
+body[data-theme="light"] .text-indigo-300 {
+  color: #1f1f49; /* daha koyu, okunabilir mor ton */
+}
+
+/* Köşeleri çoğunlukla keskin bırak, ama gölge kullanımına izin ver */
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
+/* Ayırıcı çizgiler */
+.brutal-divider {
+  border-top-width: 3px;
+  border-top-style: solid;
+  border-top-color: var(--accent-primary);
+}
+
+/* Kartlar için ortak stil (neon detaylı, radius'lu) */
+.brutal-card {
+  border-width: 2px;
+  border-style: solid;
+  border-color: rgba(129, 140, 248, 0.7); /* indigo-400 benzeri */
+  border-radius: 1.4rem;
+  background: radial-gradient(circle at top left, #020617 0, #020018 45%, #000 100%);
+  transition:
+    box-shadow 200ms ease-out,
+    transform 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.brutal-card:hover {
+  /* Modern his için mor/mavi gölge ve hafif ölçek */
+  box-shadow:
+    0 0 0 1px rgba(129, 140, 248, 0.5),
+    0 18px 35px rgba(76, 81, 191, 0.55);
+  transform: translateY(-2px);
+  border-color: rgba(196, 181, 253, 0.9);
+}
+
+body[data-theme="light"] .brutal-card {
+  background: radial-gradient(circle at top left, #ffffff 0, #f4f4fb 60%, #e2e2ff 100%);
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(199, 210, 254, 0.5),
+    0 14px 28px rgba(148, 163, 253, 0.45);
+}
+
+body[data-theme="light"] .brutal-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(129, 140, 248, 0.7),
+    0 20px 40px rgba(129, 140, 248, 0.6);
+}
+
+/* Küçük aksan şekilleri (her kart için farklı renkler kullanacağız) */
+.accent-dot {
+  width: 10px;
+  height: 10px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: rgba(199, 210, 254, 0.85);
+  position: absolute;
+}
+
+.accent-dot--yellow {
+  background-color: #fbbf24; /* daha sıcak mor dostu sarı */
+}
+
+.accent-dot--blue {
+  background-color: #38bdf8; /* açık mavi */
+}
+
+.accent-dot--red {
+  background-color: #fb7185; /* pembemsi kırmızı */
+}
+
+.accent-dot--purple {
+  background-color: #a855f7; /* mor */
+}
+
+.accent-dot--green {
+  background-color: #4ade80; /* yumuşak yeşil */
+}
+
+/* Basit line-art ikon konteyneri (kare çerçeve) */
+.icon-square {
+  border-width: 3px;
+  border-style: solid;
+  border-color: rgba(165, 180, 252, 0.9);
+  border-radius: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Cüzdan bağlandığında butonlara kısa ve belirgin bir vurgu animasyonu */
+@keyframes brutal-activate {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.brutal-activate-once {
+  animation: brutal-activate 180ms ease-out 1;
 }
